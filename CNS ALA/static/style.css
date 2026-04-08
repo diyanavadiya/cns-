@@ -1,0 +1,231 @@
+/* ================= GENERAL ================= */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  text-align: center;
+  background: #e6f2f0; /* single soft mint background */
+  color: #2c3e50; /* dark text for readability */
+}
+
+/* ================= HOME PAGE ================= */
+.home-page {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e6f2f0; /* same single color */
+}
+
+.home-container {
+  width: 900px;
+  border-radius: 12px;
+  background: #ffffff; /* white card */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+}
+
+/* LOGO */
+.logo {
+  width: 20%;
+  background: #b3ded6; /* soft mint accent */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-right: 1px solid #cfd8dc;
+}
+
+.logo-image {
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* UNIVERSITY */
+.university {
+  width: 80%;
+  background: #b3ded6; /* same mint accent for header */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #14514f; /* dark teal text */
+  padding: 10px;
+}
+
+/* SECTIONS */
+.section {
+  padding: 12px;
+  background: #ffffff; /* white section for content */
+  color: #2c3e50;
+  border-bottom: 1px solid #dce4e1;
+}
+
+/* STUDENT */
+.student {
+  text-align: left;
+  padding: 12px;
+  background: #ffffff;
+  color: #2c3e50;
+  border: 1px solid #dce4e1;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+/* BUTTONS */
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.buttons a {
+  flex: 1;
+  padding: 10px;
+  text-decoration: none;
+  border-radius: 6px;
+  background: #14514f; /* dark teal button */
+  color: #ffffff;
+  font-weight: 600;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.buttons a:hover {
+  background: #0f3a39; /* darker teal on hover */
+}
+
+/* ================= ALA COMMON ================= */
+.ala-page {
+  background: #e6f2f0; /* same single background color */
+  padding: 40px 10px;
+}
+
+.main-card {
+  width: 900px;
+  margin: auto;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #dce4e1;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+h2 {
+  color: #14514f; /* dark teal headings */
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* GRID */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ================= CARDS ================= */
+.card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #dce4e1;
+  text-align: left;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.card h3 {
+  margin-top: 0;
+  color: #14514f;
+  font-weight: 600;
+}
+
+/* ================= INPUT ================= */
+textarea, input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  background: #ffffff;
+  color: #2c3e50;
+  font-size: 14px;
+}
+
+/* ================= BUTTON ================= */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #14514f;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #0f3a39;
+}
+
+/* ================= RESULT ================= */
+.result-box {
+  margin-top: 20px;
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #dce4e1;
+  text-align: left;
+  color: #2c3e50;
+}
+
+/* FIX FOR LONG TEXT */
+.result-box p,
+.result-box pre {
+  word-wrap: break-word;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+/* PRE (code box) */
+pre {
+  background: #b3ded6; /* soft mint for code box */
+  padding: 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+  color: #14514f;
+}
+
+/* BACK LINK */
+a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #14514f;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  color: #0f3a39;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .main-card {
+    width: 95%;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .logo-image {
+    width: 110px;
+  }
+}

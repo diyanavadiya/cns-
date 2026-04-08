@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head>
+  <title>ALA-1 Digital Signature</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body class="ala-page">
+<div class="main-card">
+
+  <h2>🔐 ALA-1: Digital Signature Verifier</h2>
+
+  <div class="grid-2">
+
+    <!-- SIGN -->
+    <form method="POST" class="card">
+      <input type="hidden" name="action" value="sign">
+
+      <h3>Sender</h3>
+
+      <label>Message</label>
+      <textarea name="message" required>{{ sign_message_value }}</textarea>
+
+      <button>Generate Signature</button>
+    </form>
+
+    <!-- VERIFY -->
+    <form method="POST" class="card">
+      <input type="hidden" name="action" value="verify">
+
+      <h3>Receiver</h3>
+
+      <label>Message</label>
+      <textarea name="verify_message" required>{{ verify_form.message }}</textarea>
+
+      <label>Signature</label>
+      <input type="text" name="verify_signature" value="{{ verify_form.signature }}">
+
+      <label>Public Key e</label>
+      <input type="text" name="verify_public_e" value="{{ verify_form.public_e }}">
+
+      <label>Public Key n</label>
+      <input type="text" name="verify_public_n" value="{{ verify_form.public_n }}">
+
+      <button>Verify</button>
+    </form>
+
+  </div>
+
+  <!-- RESULT -->
+  {% if sign_result %}
+  <div class="result-box">
+    <h3>Signature Generated</h3>
+    <p><b>Message:</b> {{ sign_result.message }}</p>
+    <p><b>Signature:</b> {{ sign_result.signature }}</p>
+    <p><b>Public Key:</b> {{ sign_result.public_key }}</p>
+  </div>
+  {% endif %}
+
+  {% if verify_result %}
+  <div class="result-box">
+    <h3>Verification Result</h3>
+    <p><b>Status:</b> {{ 'Valid' if verify_result.verified else 'Invalid' }}</p>
+  </div>
+  {% endif %}
+
+  <a href="/">⬅ Back</a>
+
+</div>
+</body>
+</html>
